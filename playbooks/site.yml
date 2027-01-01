@@ -3,3 +3,9 @@
   become: true
   roles:
     - common
+
+- name: Flask 앱 배포
+  hosts: app
+  become: true
+  roles:
+    - app

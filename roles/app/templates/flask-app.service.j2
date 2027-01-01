@@ -1,0 +1,13 @@
+[Unit]
+Description=Flask App
+After=network.target
+
+[Service]
+User={{ app_user }}
+WorkingDirectory={{ app_dir }}
+Environment=APP_PORT={{ app_port }}
+ExecStart=/usr/bin/python3 {{ app_dir }}/app.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,2 @@
+# Flask 앱이 사용할 포트 (app, haproxy 롤에서 같이 사용)
+app_port: 5000
