@@ -1,0 +1,9 @@
+- name: /etc/hosts에 서버 이름 등록
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    regexp: '^127\.0\.1\.1\s'
+    line: "127.0.1.1 {{ inventory_hostname }}"
+
+- name: 서버 이름 설정
+  ansible.builtin.hostname:
+    name: "{{ inventory_hostname }}"

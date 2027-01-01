@@ -1,0 +1,5 @@
+- name: 모든 서버 공통 설정
+  hosts: all
+  become: true
+  roles:
+    - common
