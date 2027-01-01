@@ -1,0 +1,22 @@
+global
+    log /dev/log local0
+    user haproxy
+    group haproxy
+
+defaults
+    log global
+    mode http
+    option httplog
+    timeout connect 5s
+    timeout client 30s
+    timeout server 30s
+
+frontend web
+    bind *:{{ haproxy_port }}
+    default_backend flask_app
+
+backend flask_app
+    balance roundrobin
+{% for host in groups['app'] %}
+    server {{ host }} {{ hostvars[host].ansible_host }}:{{ app_port }} check
+{% endfor %}

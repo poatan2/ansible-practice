@@ -1,0 +1,20 @@
+- name: HAProxy 설치
+  ansible.builtin.apt:
+    name: haproxy
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: HAProxy 설정 파일 생성
+  ansible.builtin.template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+    mode: "0644"
+    validate: haproxy -c -f %s
+  notify: HAProxy 설정 다시 읽기
+
+- name: HAProxy 실행 및 자동 시작 등록
+  ansible.builtin.systemd_service:
+    name: haproxy
+    state: started
+    enabled: true

@@ -9,3 +9,9 @@
   become: true
   roles:
     - app
+
+- name: 로드밸런서 배포
+  hosts: loadbalancer
+  become: true
+  roles:
+    - haproxy
